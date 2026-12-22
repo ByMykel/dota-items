@@ -1,0 +1,39 @@
+{
+  "name": "dota-items",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc && vite build",
+    "preview": "vite preview",
+    "lint": "eslint --fix src",
+    "prettier": "prettier src --check --write",
+    "format": "npm run prettier && npm run lint",
+    "type-check": "vue-tsc --noEmit",
+    "latest-items": "node scripts/latest-items.mjs"
+  },
+  "dependencies": {
+    "@heroicons/vue": "^2.2.0",
+    "@vueuse/core": "^15.0.0",
+    "fuse.js": "^7.5.0",
+    "pinia": "^4.1.0",
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.11",
+    "@tailwindcss/vite": "^4.3.5",
+    "@typescript-eslint/parser": "^8.76.0",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "prettier": "3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.4",
+    "vue-eslint-parser": "^10.5.1",
+    "vue-tsc": "^3.4.2"
+  }
+}

@@ -1,0 +1,44 @@
+name: Update latest items
+
+on:
+    repository_dispatch:
+        types: [dota-api-updated]
+    workflow_dispatch:
+
+concurrency:
+    group: ${{ github.workflow }}
+    cancel-in-progress: false
+
+jobs:
+    latest-items:
+        runs-on: ubuntu-latest
+
+        permissions:
+            contents: write
+            actions: write
+
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+
+            - name: Get dota-api
+              run: git clone --quiet --depth 1 https://github.com/ByMykel/dota-api.git ../dota-api
+
+            - name: Update latest items
+              run: node scripts/latest-items.mjs
+
+            - name: Commit changes
+              id: commit
+              uses: stefanzweifel/git-auto-commit-action@v7
+              with:
+                  commit_message: "chore: update latest items"
+                  file_pattern: public/updates
+
+            # Commits made by a workflow don't start other workflows
+            - name: Deploy
+              if: steps.commit.outputs.changes_detected == 'true'
+              run: gh workflow run deploy.yml
+              env:
+                  GH_TOKEN: ${{ github.token }}
